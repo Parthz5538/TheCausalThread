@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "I’m a health data science graduate with a strong interest in causal inference, real-world data, and understanding why things happen.\nMy interest in causal inference really began during my dissertation. That was the first time I moved beyond standard statistical modelling and started thinking more seriously about questions like: what is the actual effect of an exposure? what assumptions are we making? Since then, I’ve been going deeper into causal methods and how they apply to real-world health\n\nWhat I Do\nMy background sits at the intersection of public health and statistics. I’ve worked on projects involving regression modelling, time series analysis, and quasi-experimental approaches like interrupted time series with real datasets and applied problems. Outside of formal work, I like building independent projects using open data, taking genuine questions and trying to answer them properly with transparent, reproducible methods.\n\n\nThis Blog\nThe Causal Thread is where I explore questions I’m genuinely curious about, especially in public health and policy. Each post attempts to take a real-world question, apply causal thinking rather than just descriptive analysis, and build something practical and reproducible.\n\n\nWhat’s Next\nI’m currently looking for roles applying data science and statistical methods to real-world problems in health and policy. Longer term, I plan to pursue a PhD in causal inference, building deeper methodological understanding while working on meaningful applied questions."
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "",
+    "text": "Over 100 countries have now introduced some form of tax on sugar-sweetened beverages (SSBs). The idea is simple: make sugary drinks more expensive, people buy less, and over time, population-level obesity slows down.\nBut does it actually work? And does it matter why a country introduced the tax in the first place?\nThat’s the question I set out to explore."
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#the-setup",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#the-setup",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "The Setup",
+    "text": "The Setup\nI used two publicly available data sources:\n\nWHO Global Health Observatory — annual overweight and obesity prevalence estimates for every country, from 1990 to 2022\nWorld Bank Global SSB Tax Database — which countries introduced SSB taxes, when, and crucially, whether the tax was health-motivated or primarily revenue/general\n\nThat distinction matters. A health-motivated tax is typically designed with public health goals in mind — higher rates, broader coverage, sometimes paired with public campaigns. A revenue-driven tax might just be a line item in a budget, with no real intent to change behaviour.\nI ended up with 88 countries that had introduced an SSB tax and had enough data to analyse."
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#the-method-interrupted-time-series",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#the-method-interrupted-time-series",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "The Method: Interrupted Time Series",
+    "text": "The Method: Interrupted Time Series\nThe core method here is interrupted time series (ITS) — a quasi-experimental approach that fits a trend line before the intervention (the tax) and compares it to the trend after.\nThe key parameter is β3, the slope change — did the annual rate of increase in overweight/obesity slow down, speed up, or stay the same after the tax was introduced? A negative β3 means the trend decelerated — which is what you’d hope to see if the tax is working.\nI used GLS regression with AR(1) correction to handle the autocorrelation you’d expect in annual time series data. Each country was modelled individually."
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#what-i-found",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#what-i-found",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "What I Found",
+    "text": "What I Found\n\nThe headline: health-motivated taxes show a clearer signal\nHere’s the ITS for eight countries with health-motivated or notable SSB taxes — looking at overweight prevalence:\n\n\n\nInterrupted time series: overweight prevalence before and after SSB tax\n\n\nThe purple dots and line show the pre-tax trend. The orange shows post-tax. The dashed grey line is the counterfactual — what would have happened if the pre-tax trend had continued.\nIn countries like Mexico, France, and Finland, you can see the post-tax trend falling below the counterfactual. In others, the picture is less clear.\nHere’s the same analysis for obesity:\n\n\n\nInterrupted time series: obesity prevalence before and after SSB tax\n\n\n\n\nZooming out: the forest plots\nWhen you line up all 88 countries, a pattern starts to emerge. For overweight prevalence, 74% of health-motivated tax countries showed a negative slope change (trend deceleration), and 63% were statistically significant at p &lt; 0.05.\nCompare that to revenue/general tax countries: only about 49% showed a negative slope change, with 38% significant.\n\n\n\nForest plot — slope change after SSB tax, overweight\n\n\nFor obesity, the picture is noisier — the effects are less consistent across countries:\n\n\n\nForest plot — slope change after SSB tax, obesity\n\n\n\n\nHealth-motivated vs revenue: the violin plot\nThis is probably the clearest summary of the finding. Each dot is one country. The crossbar shows the median. Below zero means the trend decelerated after the tax.\n\n\n\nDo health-motivated SSB taxes bend the curve more?\n\n\nFor overweight, health-motivated taxes have a distinctly negative distribution — the median β3 is around -0.15 percentage points per year. Revenue/general taxes sit close to zero.\nFor obesity, the separation is less dramatic but health-motivated taxes still trend more negative.\n\n\nEvery country at a glance\nFor the curious, here’s every country’s ITS on a single page:\n\n\n\nSmall multiples — overweight prevalence trends across 88 countries"
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#how-robust-is-this",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#how-robust-is-this",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "How Robust Is This?",
+    "text": "How Robust Is This?\n\nLag sensitivity\nOne assumption in ITS is when the intervention effect kicks in. I tested two scenarios: the tax year itself (lag = 0) and one year after (lag = 1). The overall pattern holds under both:\n\n\n\nSensitivity analysis: does the lag assumption matter?\n\n\n\n\nBaseline confounding\nCountries with higher baseline prevalence might naturally see slowing trends (a ceiling effect). If that explains everything, we’d see both groups trending the same way. But the plot below shows that even after accounting for baseline levels, health-motivated taxes still show a steeper decline:\n\n\n\nDoes baseline prevalence explain the effect?"
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#what-could-this-mean-for-australia",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#what-could-this-mean-for-australia",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "What Could This Mean for Australia?",
+    "text": "What Could This Mean for Australia?\nAustralia doesn’t currently have an SSB tax. Using the median effect from the 43 health-motivated tax countries (β3 = -0.15 pp/yr), I projected what a hypothetical tax introduced in 2027 might look like:\n\n\n\nWhat could a sugar tax mean for Australia?\n\n\nIt’s a modest effect — but over time, even small changes in the slope of a population-level trend can translate into meaningful differences in disease burden."
+  },
+  {
+    "objectID": "posts/ssb-tax-obesity/ssb_blog_post.html#what-i-took-away",
+    "href": "posts/ssb-tax-obesity/ssb_blog_post.html#what-i-took-away",
+    "title": "Do Sugar Taxes Actually Bend the Obesity Curve?",
+    "section": "What I Took Away",
+    "text": "What I Took Away\nThis wasn’t a randomised trial. ITS can’t prove causation on its own — there are always confounders, concurrent policies, and data limitations. But a few things stood out:\n\nThe motivation behind a tax seems to matter. Health-motivated taxes were more consistently associated with trend deceleration than revenue-driven ones.\nOverweight prevalence showed a clearer signal than obesity. This makes sense — overweight captures a broader population and may respond earlier.\n\nThis was also my first real deep dive into ITS as a method, and it reinforced something I keep coming back to: the method you choose matters, but so do the assumptions you make explicit.\n\nData: WHO GHO via Our World in Data | Tax dates: World Bank Global SSB Tax Database | Analysis: R (GLS-AR1 segmented regression)"
+  },
+  {
+    "objectID": "posts/welcome/index.html",
+    "href": "posts/welcome/index.html",
+    "title": "Why Start a Blog? (Definitely Not to Impress Recruiters)",
+    "section": "",
+    "text": "Look, I’ll be honest. Part of the reason this blog exists is because at some point I realised that saying “I’m interested in causal inference” in a cover letter isn’t nearly as convincing as actually showing it.\nBut the real reason is simpler: I like asking questions, and I wanted somewhere to work through them properly in public, with real data, and with methods I can actually defend.\nI’m a health data science graduate. My background is in public health and statistics, and I’ve been going deeper into causal inference ever since my dissertation made me realise that most of what I’d been doing before was just fancy correlation.\nThis blog — The Causal Thread — is where I take real-world questions (mostly in health), apply causal thinking, and try to build something reproducible. Every post is a project. Every project is an excuse to learn something new.\nIf you’re a recruiter reading this: hello. I promise the analysis posts are more rigorous than this intro.\nIf you’re anyone else: welcome. Let’s untangle some causality together."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "The Causal Thread.",
+    "section": "",
+    "text": "Question. Think Causally. Learn Continuously."
+  },
+  {
+    "objectID": "index.html#blog-posts",
+    "href": "index.html#blog-posts",
+    "title": "The Causal Thread.",
+    "section": "Blog Posts",
+    "text": "Blog Posts"
+  }
+]

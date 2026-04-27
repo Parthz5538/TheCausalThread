@@ -1,0 +1,20 @@
+---
+title: "Why Start a Blog? (Definitely Not to Impress Recruiters)"
+description: "The honest reason behind The Causal Thread."
+author: "Parth"
+date: "2026-04-24"
+categories: [news]
+---
+![](hero.png)
+
+Look, I'll be honest. Part of the reason this blog exists is because at some point I realised that saying "I'm interested in causal inference" in a cover letter isn't nearly as convincing as actually *showing* it.
+
+But the real reason is simpler: I like asking questions, and I wanted somewhere to work through them properly in public, with real data, and with methods I can actually defend.
+
+I'm a health data science graduate. My background is in public health and statistics, and I've been going deeper into causal inference ever since my dissertation made me realise that most of what I'd been doing before was just fancy correlation.
+
+This blog — *The Causal Thread* — is where I take real-world questions (mostly in health), apply causal thinking, and try to build something reproducible. Every post is a project. Every project is an excuse to learn something new.
+
+If you're a recruiter reading this: hello. I promise the analysis posts are more rigorous than this intro.
+
+If you're anyone else: welcome. Let's untangle some causality together.

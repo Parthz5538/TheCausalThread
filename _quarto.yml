@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  description: "A blog built with Quarto"
+  site-url: https://Parthz5538.github.io/TheCausalThread # you must change this appropriately for RSS feeds to work properly
+  title: "The Causal Thread."
+  navbar:
+    right:
+      - about.qmd
+      - icon: github
+        href: https://Parthz5538.github.io/TheCausalThread
+
+format:
+  html:
+    theme:
+      - litera
+    css: styles.css
+
+
+

@@ -1,0 +1,28 @@
+---
+title: "About Me"
+image: profile.png
+about:
+  template: jolla
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/parth-chandan-0214871b3/
+    - icon: github
+      text: Github
+      href: https://github.com/Parthz5538
+
+---
+
+I’m a health data science graduate with a strong interest in causal inference, real-world data, and understanding why things happen.
+
+My interest in causal inference really began during my dissertation. That was the first time I moved beyond standard statistical modelling and started thinking more seriously about questions like: what is the actual effect of an exposure? what assumptions are we making? Since then, I've been going deeper into causal methods and how they apply to real-world health
+
+### What I Do
+My background sits at the intersection of public health and statistics. I've worked on projects involving regression modelling, time series analysis, and quasi-experimental approaches like interrupted time series with real datasets and applied problems.
+Outside of formal work, I like building independent projects using open data, taking genuine questions and trying to answer them properly with transparent, reproducible methods.
+
+### This Blog
+The Causal Thread is where I explore questions I'm genuinely curious about, especially in public health and policy. Each post attempts to take a real-world question, apply causal thinking rather than just descriptive analysis, and build something practical and reproducible.
+
+### What's Next
+I'm currently looking for roles applying data science and statistical methods to real-world problems in health and policy. Longer term, I plan to pursue a PhD in causal inference, building deeper methodological understanding while working on meaningful applied questions.

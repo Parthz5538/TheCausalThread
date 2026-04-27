@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>The Causal Thread.</title>
+<link>https://Parthz5538.github.io/TheCausalThread/</link>
+<atom:link href="https://Parthz5538.github.io/TheCausalThread/index.xml" rel="self" type="application/rss+xml"/>
+<description>A blog built with Quarto</description>
+<generator>quarto-1.9.37</generator>
+<lastBuildDate>Sun, 26 Apr 2026 14:00:00 GMT</lastBuildDate>
+<item>
+  <title>Do Sugar Taxes Actually Bend the Obesity Curve?</title>
+  <dc:creator>Parth </dc:creator>
+  <link>https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/ssb_blog_post.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Over 100 countries have now introduced some form of tax on sugar-sweetened beverages (SSBs). The idea is simple: make sugary drinks more expensive, people buy less, and over time, population-level obesity slows down.</p>
+<p>But does it actually work? And does it matter <em>why</em> a country introduced the tax in the first place?</p>
+<p>That’s the question I set out to explore.</p>
+<section id="the-setup" class="level2">
+<h2 class="anchored" data-anchor-id="the-setup">The Setup</h2>
+<p>I used two publicly available data sources:</p>
+<ul>
+<li><strong>WHO Global Health Observatory</strong> — annual overweight and obesity prevalence estimates for every country, from 1990 to 2022</li>
+<li><strong>World Bank Global SSB Tax Database</strong> — which countries introduced SSB taxes, when, and crucially, whether the tax was <em>health-motivated</em> or primarily <em>revenue/general</em></li>
+</ul>
+<p>That distinction matters. A health-motivated tax is typically designed with public health goals in mind — higher rates, broader coverage, sometimes paired with public campaigns. A revenue-driven tax might just be a line item in a budget, with no real intent to change behaviour.</p>
+<p>I ended up with <strong>88 countries</strong> that had introduced an SSB tax and had enough data to analyse.</p>
+</section>
+<section id="the-method-interrupted-time-series" class="level2">
+<h2 class="anchored" data-anchor-id="the-method-interrupted-time-series">The Method: Interrupted Time Series</h2>
+<p>The core method here is <strong>interrupted time series (ITS)</strong> — a quasi-experimental approach that fits a trend line before the intervention (the tax) and compares it to the trend after.</p>
+<p>The key parameter is <strong>β3</strong>, the <em>slope change</em> — did the annual rate of increase in overweight/obesity slow down, speed up, or stay the same after the tax was introduced? A negative β3 means the trend decelerated — which is what you’d hope to see if the tax is working.</p>
+<p>I used <strong>GLS regression with AR(1) correction</strong> to handle the autocorrelation you’d expect in annual time series data. Each country was modelled individually.</p>
+</section>
+<section id="what-i-found" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-found">What I Found</h2>
+<section id="the-headline-health-motivated-taxes-show-a-clearer-signal" class="level3">
+<h3 class="anchored" data-anchor-id="the-headline-health-motivated-taxes-show-a-clearer-signal">The headline: health-motivated taxes show a clearer signal</h3>
+<p>Here’s the ITS for eight countries with health-motivated or notable SSB taxes — looking at overweight prevalence:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/01_hero_its_overweight.png" class="img-fluid figure-img"></p>
+<figcaption>Interrupted time series: overweight prevalence before and after SSB tax</figcaption>
+</figure>
+</div>
+<p>The purple dots and line show the pre-tax trend. The orange shows post-tax. The dashed grey line is the counterfactual — what would have happened if the pre-tax trend had continued.</p>
+<p>In countries like Mexico, France, and Finland, you can see the post-tax trend falling below the counterfactual. In others, the picture is less clear.</p>
+<p>Here’s the same analysis for obesity:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/02_hero_its_obesity.png" class="img-fluid figure-img"></p>
+<figcaption>Interrupted time series: obesity prevalence before and after SSB tax</figcaption>
+</figure>
+</div>
+</section>
+<section id="zooming-out-the-forest-plots" class="level3">
+<h3 class="anchored" data-anchor-id="zooming-out-the-forest-plots">Zooming out: the forest plots</h3>
+<p>When you line up all 88 countries, a pattern starts to emerge. For overweight prevalence, <strong>74% of health-motivated tax countries</strong> showed a negative slope change (trend deceleration), and <strong>63% were statistically significant</strong> at p &lt; 0.05.</p>
+<p>Compare that to revenue/general tax countries: only about <strong>49% showed a negative slope change</strong>, with <strong>38% significant</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/03_forest_overweight.png" class="img-fluid figure-img"></p>
+<figcaption>Forest plot — slope change after SSB tax, overweight</figcaption>
+</figure>
+</div>
+<p>For obesity, the picture is noisier — the effects are less consistent across countries:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/04_forest_obesity.png" class="img-fluid figure-img"></p>
+<figcaption>Forest plot — slope change after SSB tax, obesity</figcaption>
+</figure>
+</div>
+</section>
+<section id="health-motivated-vs-revenue-the-violin-plot" class="level3">
+<h3 class="anchored" data-anchor-id="health-motivated-vs-revenue-the-violin-plot">Health-motivated vs revenue: the violin plot</h3>
+<p>This is probably the clearest summary of the finding. Each dot is one country. The crossbar shows the median. Below zero means the trend decelerated after the tax.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/05_health_vs_revenue.png" class="img-fluid figure-img"></p>
+<figcaption>Do health-motivated SSB taxes bend the curve more?</figcaption>
+</figure>
+</div>
+<p>For overweight, health-motivated taxes have a distinctly negative distribution — the median β3 is around <strong>-0.15 percentage points per year</strong>. Revenue/general taxes sit close to zero.</p>
+<p>For obesity, the separation is less dramatic but health-motivated taxes still trend more negative.</p>
+</section>
+<section id="every-country-at-a-glance" class="level3">
+<h3 class="anchored" data-anchor-id="every-country-at-a-glance">Every country at a glance</h3>
+<p>For the curious, here’s every country’s ITS on a single page:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/06_small_multiples_overweight.png" class="img-fluid figure-img"></p>
+<figcaption>Small multiples — overweight prevalence trends across 88 countries</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="how-robust-is-this" class="level2">
+<h2 class="anchored" data-anchor-id="how-robust-is-this">How Robust Is This?</h2>
+<section id="lag-sensitivity" class="level3">
+<h3 class="anchored" data-anchor-id="lag-sensitivity">Lag sensitivity</h3>
+<p>One assumption in ITS is <em>when</em> the intervention effect kicks in. I tested two scenarios: the tax year itself (lag = 0) and one year after (lag = 1). The overall pattern holds under both:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/07_sensitivity_lag.png" class="img-fluid figure-img"></p>
+<figcaption>Sensitivity analysis: does the lag assumption matter?</figcaption>
+</figure>
+</div>
+</section>
+<section id="baseline-confounding" class="level3">
+<h3 class="anchored" data-anchor-id="baseline-confounding">Baseline confounding</h3>
+<p>Countries with higher baseline prevalence might naturally see slowing trends (a ceiling effect). If that explains everything, we’d see both groups trending the same way. But the plot below shows that even after accounting for baseline levels, health-motivated taxes still show a steeper decline:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/09_baseline_confounding_check.png" class="img-fluid figure-img"></p>
+<figcaption>Does baseline prevalence explain the effect?</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="what-could-this-mean-for-australia" class="level2">
+<h2 class="anchored" data-anchor-id="what-could-this-mean-for-australia">What Could This Mean for Australia?</h2>
+<p>Australia doesn’t currently have an SSB tax. Using the median effect from the 43 health-motivated tax countries (β3 = -0.15 pp/yr), I projected what a hypothetical tax introduced in 2027 might look like:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/08_australia_projection.png" class="img-fluid figure-img"></p>
+<figcaption>What could a sugar tax mean for Australia?</figcaption>
+</figure>
+</div>
+<p>It’s a modest effect — but over time, even small changes in the slope of a population-level trend can translate into meaningful differences in disease burden.</p>
+</section>
+<section id="what-i-took-away" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away">What I Took Away</h2>
+<p>This wasn’t a randomised trial. ITS can’t prove causation on its own — there are always confounders, concurrent policies, and data limitations. But a few things stood out:</p>
+<ul>
+<li><strong>The motivation behind a tax seems to matter.</strong> Health-motivated taxes were more consistently associated with trend deceleration than revenue-driven ones.</li>
+<li><strong>Overweight prevalence showed a clearer signal than obesity.</strong> This makes sense — overweight captures a broader population and may respond earlier.</li>
+</ul>
+<p>This was also my first real deep dive into ITS as a method, and it reinforced something I keep coming back to: the method you choose matters, but so do the assumptions you make explicit.</p>
+<hr>
+<p><em>Data: WHO GHO via Our World in Data | Tax dates: World Bank Global SSB Tax Database | Analysis: R (GLS-AR1 segmented regression)</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>causal inference</category>
+  <category>public health</category>
+  <category>ITS</category>
+  <guid>https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/ssb_blog_post.html</guid>
+  <pubDate>Sun, 26 Apr 2026 14:00:00 GMT</pubDate>
+  <media:content url="https://Parthz5538.github.io/TheCausalThread/posts/ssb-tax-obesity/05_health_vs_revenue.png" medium="image" type="image/png" height="84" width="144"/>
+</item>
+<item>
+  <title>Why Start a Blog? (Definitely Not to Impress Recruiters)</title>
+  <dc:creator>Parth </dc:creator>
+  <link>https://Parthz5538.github.io/TheCausalThread/posts/welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><img src="https://Parthz5538.github.io/TheCausalThread/posts/welcome/hero.png" class="img-fluid"></p>
+<p>Look, I’ll be honest. Part of the reason this blog exists is because at some point I realised that saying “I’m interested in causal inference” in a cover letter isn’t nearly as convincing as actually <em>showing</em> it.</p>
+<p>But the real reason is simpler: I like asking questions, and I wanted somewhere to work through them properly in public, with real data, and with methods I can actually defend.</p>
+<p>I’m a health data science graduate. My background is in public health and statistics, and I’ve been going deeper into causal inference ever since my dissertation made me realise that most of what I’d been doing before was just fancy correlation.</p>
+<p>This blog — <em>The Causal Thread</em> — is where I take real-world questions (mostly in health), apply causal thinking, and try to build something reproducible. Every post is a project. Every project is an excuse to learn something new.</p>
+<p>If you’re a recruiter reading this: hello. I promise the analysis posts are more rigorous than this intro.</p>
+<p>If you’re anyone else: welcome. Let’s untangle some causality together.</p>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <guid>https://Parthz5538.github.io/TheCausalThread/posts/welcome/</guid>
+  <pubDate>Thu, 23 Apr 2026 14:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

@@ -1,0 +1,113 @@
+---
+title: "Do Sugar Taxes Actually Bend the Obesity Curve?"
+description: "An interrupted time series analysis of 88 countries that taxed sugar-sweetened beverages — and what the motivation behind the tax might tell us."
+author: "Parth"
+date: "2026-04-27"
+categories: [causal inference, public health, ITS]
+image: 05_health_vs_revenue.png
+---
+
+Over 100 countries have now introduced some form of tax on sugar-sweetened beverages (SSBs). The idea is simple: make sugary drinks more expensive, people buy less, and over time, population-level obesity slows down.
+
+But does it actually work? And does it matter *why* a country introduced the tax in the first place?
+
+That's the question I set out to explore.
+
+## The Setup
+
+I used two publicly available data sources:
+
+- **WHO Global Health Observatory** — annual overweight and obesity prevalence estimates for every country, from 1990 to 2022
+- **World Bank Global SSB Tax Database** — which countries introduced SSB taxes, when, and crucially, whether the tax was *health-motivated* or primarily *revenue/general*
+
+That distinction matters. A health-motivated tax is typically designed with public health goals in mind — higher rates, broader coverage, sometimes paired with public campaigns. A revenue-driven tax might just be a line item in a budget, with no real intent to change behaviour.
+
+I ended up with **88 countries** that had introduced an SSB tax and had enough data to analyse.
+
+## The Method: Interrupted Time Series
+
+The core method here is **interrupted time series (ITS)** — a quasi-experimental approach that fits a trend line before the intervention (the tax) and compares it to the trend after.
+
+The key parameter is **β3**, the *slope change* — did the annual rate of increase in overweight/obesity slow down, speed up, or stay the same after the tax was introduced? A negative β3 means the trend decelerated — which is what you'd hope to see if the tax is working.
+
+I used **GLS regression with AR(1) correction** to handle the autocorrelation you'd expect in annual time series data. Each country was modelled individually.
+
+## What I Found
+
+### The headline: health-motivated taxes show a clearer signal
+
+Here's the ITS for eight countries with health-motivated or notable SSB taxes — looking at overweight prevalence:
+
+![Interrupted time series: overweight prevalence before and after SSB tax](01_hero_its_overweight.png)
+
+The purple dots and line show the pre-tax trend. The orange shows post-tax. The dashed grey line is the counterfactual — what would have happened if the pre-tax trend had continued.
+
+In countries like Mexico, France, and Finland, you can see the post-tax trend falling below the counterfactual. In others, the picture is less clear.
+
+Here's the same analysis for obesity:
+
+![Interrupted time series: obesity prevalence before and after SSB tax](02_hero_its_obesity.png)
+
+### Zooming out: the forest plots
+
+When you line up all 88 countries, a pattern starts to emerge. For overweight prevalence, **74% of health-motivated tax countries** showed a negative slope change (trend deceleration), and **63% were statistically significant** at p < 0.05.
+
+Compare that to revenue/general tax countries: only about **49% showed a negative slope change**, with **38% significant**.
+
+![Forest plot — slope change after SSB tax, overweight](03_forest_overweight.png)
+
+For obesity, the picture is noisier — the effects are less consistent across countries:
+
+![Forest plot — slope change after SSB tax, obesity](04_forest_obesity.png)
+
+### Health-motivated vs revenue: the violin plot
+
+This is probably the clearest summary of the finding. Each dot is one country. The crossbar shows the median. Below zero means the trend decelerated after the tax.
+
+![Do health-motivated SSB taxes bend the curve more?](05_health_vs_revenue.png)
+
+For overweight, health-motivated taxes have a distinctly negative distribution — the median β3 is around **-0.15 percentage points per year**. Revenue/general taxes sit close to zero.
+
+For obesity, the separation is less dramatic but health-motivated taxes still trend more negative.
+
+### Every country at a glance
+
+For the curious, here's every country's ITS on a single page:
+
+![Small multiples — overweight prevalence trends across 88 countries](06_small_multiples_overweight.png)
+
+## How Robust Is This?
+
+### Lag sensitivity
+
+One assumption in ITS is *when* the intervention effect kicks in. I tested two scenarios: the tax year itself (lag = 0) and one year after (lag = 1). The overall pattern holds under both:
+
+![Sensitivity analysis: does the lag assumption matter?](07_sensitivity_lag.png)
+
+### Baseline confounding
+
+Countries with higher baseline prevalence might naturally see slowing trends (a ceiling effect). If that explains everything, we'd see both groups trending the same way. But the plot below shows that even after accounting for baseline levels, health-motivated taxes still show a steeper decline:
+
+![Does baseline prevalence explain the effect?](09_baseline_confounding_check.png)
+
+## What Could This Mean for Australia?
+
+Australia doesn't currently have an SSB tax. Using the median effect from the 43 health-motivated tax countries (β3 = -0.15 pp/yr), I projected what a hypothetical tax introduced in 2027 might look like:
+
+![What could a sugar tax mean for Australia?](08_australia_projection.png)
+
+It's a modest effect — but over time, even small changes in the slope of a population-level trend can translate into meaningful differences in disease burden.
+
+## What I Took Away
+
+This wasn't a randomised trial. ITS can't prove causation on its own — there are always confounders, concurrent policies, and data limitations. But a few things stood out:
+
+- **The motivation behind a tax seems to matter.** Health-motivated taxes were more consistently associated with trend deceleration than revenue-driven ones.
+- **Overweight prevalence showed a clearer signal than obesity.** This makes sense — overweight captures a broader population and may respond earlier.
+
+
+This was also my first real deep dive into ITS as a method, and it reinforced something I keep coming back to: the method you choose matters, but so do the assumptions you make explicit.
+
+---
+
+*Data: WHO GHO via Our World in Data | Tax dates: World Bank Global SSB Tax Database | Analysis: R (GLS-AR1 segmented regression)*
